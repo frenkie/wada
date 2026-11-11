@@ -26,7 +26,7 @@ namespace Wada
                 triggered = true;
                 animator.SetTrigger( "Start" );
                 PlayMusic();
-
+                
                 // 12-07-2025
                 BackgroundMusicManager.GetInstance().FadeIn( BackgroundMusicType.IntroB );
             }

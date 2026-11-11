@@ -118,6 +118,9 @@ namespace Wada
 
         void Start()
         {
+            // FORCED LANGUAGE SWITCH
+            GameEngine.GetInstance().SwitchLanguage(Languages.EN);            
+            
             Invoke( "FadeOut", ShowDuration );
             Invoke( "PlayTimeline", ShowDuration - 1.5f ); // to play audio in time
         }
