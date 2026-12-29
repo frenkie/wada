@@ -95,6 +95,11 @@ namespace Wada
             return dB;
         }
 
+        void Awake()
+        {
+            PlayerZones.Register( this );
+        }
+
         protected virtual void Start()
         {
             isScoreArea = BackgroundMusicManager.GetInstance().IsScoreArea( Type );

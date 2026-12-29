@@ -18,7 +18,7 @@ namespace Wada
         // TODO check if this is too expensive
         void OnTriggerStay(Collider other)
         {
-            if ( active && receiver != null && other.gameObject.tag == "Hand" )
+            if ( active && receiver != null && other.CompareTag( "Hand" ) )
             {
                 receiver.OnTouch( locomotion.GetWadaHandForCollider( other.gameObject ) );
             }
@@ -26,7 +26,7 @@ namespace Wada
 
         void OnTriggerExit(Collider other)
         {
-            if ( active && receiver != null && other.gameObject.tag == "Hand" )
+            if ( active && receiver != null && other.CompareTag( "Hand" ) )
             {
                 receiver.OnLeaveTouch( locomotion.GetWadaHandForCollider( other.gameObject ) );
             }

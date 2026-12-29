@@ -8,6 +8,11 @@ namespace Wada
 
         bool outOfBounds;
 
+        void Awake()
+        {
+            PlayerZones.Register( this );
+        }
+
         public void AlertUser()
         {
             Debug.Log( "[VisualBounds] Alerting user" );

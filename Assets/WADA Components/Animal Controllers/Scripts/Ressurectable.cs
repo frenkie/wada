@@ -603,22 +603,6 @@ namespace Wada
             }
         }
 
-        void OnTriggerExit(Collider other)
-        {
-            if ( !resurrected && CanAttractAttention && other.gameObject.tag == "Hand" )
-            {
-                // OnAttention( false );
-            }
-        }
-
-        void OnTriggerStay(Collider other)
-        {
-            if ( !resurrected && CanAttractAttention && other.gameObject.tag == "Hand" )
-            {
-                // OnAttention( true );
-            }
-        }
-
         public void SetResurrected(bool to)
         {
             resurrected = true;

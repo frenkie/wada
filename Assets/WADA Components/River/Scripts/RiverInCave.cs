@@ -68,6 +68,11 @@ namespace Wada
             return dB;
         }
 
+        void Awake()
+        {
+            PlayerZones.Register( this );
+        }
+
         protected virtual void Start()
         {
             sources = GetComponentsInChildren<AudioSource>();

@@ -52,6 +52,7 @@ namespace Wada
         const float MAX_SPEED = 2; // anything larger is an error
         Rigidbody rigidbody;
         SphereCollider collider;
+        SphereCollider zoneSensor;
 
         List<float> speeds = new();
         List<Vector3> directions = new();
@@ -102,6 +103,7 @@ namespace Wada
         {
             hasHands = LeftHand != null && RightHand != null;
             collider = GetComponent<SphereCollider>();
+            zoneSensor = PlayerZones.CreateSensor( collider );
             rigidbody = GetComponent<Rigidbody>();
             rigidbody.useGravity = false;
             UpdateInterpolation();
@@ -418,6 +420,7 @@ namespace Wada
             if ( inParadise )
             {
                 collider.center = Camera.main.transform.localPosition + new Vector3( 0, -.6f, 0 );
+                zoneSensor.center = collider.center;
             }
         }
     }
