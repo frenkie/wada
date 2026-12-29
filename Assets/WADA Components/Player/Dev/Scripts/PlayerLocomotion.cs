@@ -104,6 +104,7 @@ namespace Wada
             collider = GetComponent<SphereCollider>();
             rigidbody = GetComponent<Rigidbody>();
             rigidbody.useGravity = false;
+            UpdateInterpolation();
             currentSoundWaitTime = SoundInterval;
             // start swimming right away
             if ( AllowMovementFromStart )
@@ -130,6 +131,7 @@ namespace Wada
             canMove = false;
             rigidbody.isKinematic = true;
             rigidbody.velocity = Vector3.zero;
+            UpdateInterpolation();
         }
 
         public void EnterCreditsMode()
@@ -156,6 +158,7 @@ namespace Wada
             canMove = false;
             rigidbody.isKinematic = true;
             rigidbody.velocity = Vector3.zero;
+            UpdateInterpolation();
         }
 
         public void ExitWorkshopMode()
@@ -165,8 +168,33 @@ namespace Wada
             canMove = true;
         }
 
+        // Interpolate only while physics drives the player. While kinematic or riding a path
+        // the transform is moved directly, and interpolation would overwrite that.
+        void UpdateInterpolation()
+        {
+            RigidbodyInterpolation wanted = rigidbody.isKinematic || hookPath != null
+                ? RigidbodyInterpolation.None
+                : RigidbodyInterpolation.Interpolate;
+
+            if ( rigidbody.interpolation != wanted )
+            {
+                rigidbody.interpolation = wanted;
+            }
+        }
+
+        // Call after setting the player's transform directly. Interpolation stays off until
+        // the next FixedUpdate so it can't pull the player back to the old pose.
+        public void SyncRigidbodyToTransform()
+        {
+            rigidbody.interpolation = RigidbodyInterpolation.None;
+            rigidbody.position = transform.position;
+            rigidbody.rotation = transform.rotation;
+        }
+
         void FixedUpdate()
         {
+            UpdateInterpolation();
+
             // calculate the moving force and direction and use it
             if ( hasHands && canMove )
             {
@@ -208,7 +236,10 @@ namespace Wada
                         currentThrustWaitTime = 0;
 
                         Vector3 speed = GetDirectionAverage() * GetSpeedAverage();
-                        DebugDirection.text = "" + speed;
+                        if ( DebugValues )
+                        {
+                            DebugDirection.text = "" + speed;
+                        }
 
                         if ( hookPath != null )
                         {
@@ -251,8 +282,11 @@ namespace Wada
                     }
                 }
 
-                DebugCurrDirection.text = "" + currentDirection;
-                DebugRbVelocity.text = "" + rigidbody.velocity.sqrMagnitude;
+                if ( DebugValues )
+                {
+                    DebugCurrDirection.text = "" + currentDirection;
+                    DebugRbVelocity.text = "" + rigidbody.velocity.sqrMagnitude;
+                }
             }
 
             if ( canFall && FallInEditor )
@@ -314,12 +348,14 @@ namespace Wada
             rigidbody.velocity = Vector3.zero;
             hookPathOffset = transform.position - target.GetPositionAtCurrentDistanceTravelled();
             hookPath = target;
+            UpdateInterpolation();
         }
 
         public void HookRelease()
         {
             hookPathOffset = Vector3.zero;
             hookPath = null;
+            UpdateInterpolation();
         }
 
         void LateUpdate()
@@ -338,6 +374,7 @@ namespace Wada
         {
             // TODO do we need to set the camera there or just the rig
             transform.position = location;
+            SyncRigidbodyToTransform();
         }
 
 #if UNITY_EDITOR

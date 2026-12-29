@@ -126,6 +126,7 @@ namespace Wada
                 Camera.main.transform.position.z
             ) - transform.position;
             transform.position = targetPos.position - offsetPos;
+            locomotion.SyncRigidbodyToTransform();
         }
 
         public void AlignToCenterFloorTarget(Transform targetPos)
@@ -159,6 +160,8 @@ namespace Wada
             {
                 transform.position = targetPos.position;
             }
+
+            locomotion.SyncRigidbodyToTransform();
         }
 
         void DetermineEyeHeight()
