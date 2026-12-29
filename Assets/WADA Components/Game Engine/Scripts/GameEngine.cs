@@ -603,6 +603,11 @@ namespace Wada
             OnLanguageSwitch?.Invoke( newLanguage );
         }
 
+        private void Start()
+        {
+            OVRManager.SetSpaceWarp(true);
+        }
+
         public void StartGuidedJourney()
         {
             activeGuide.SetTargetPoint( GuideFirstWayPoint, 1 );
