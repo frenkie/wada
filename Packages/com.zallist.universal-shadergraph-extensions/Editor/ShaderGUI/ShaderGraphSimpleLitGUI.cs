@@ -37,6 +37,9 @@ namespace UnityEditor
 
             bool automaticRenderQueue = GetAutomaticQueueControlSetting(material);
             BaseShaderGUI.UpdateMaterialSurfaceOptions(material, automaticRenderQueue);
+#if ENABLE_VR && ENABLE_XR_MODULE
+            BaseShaderGUI.UpdateXRMotionVectorKeywordsAndPass(material);
+#endif
             //LitGUI.SetupSpecularWorkflowKeyword(material, out bool isSpecularWorkflow);
             if (material.HasProperty(Rendering.Universal.ShaderGraph.SimpleLitProperty.SpecularHighlights))
                 UnityEngine.Rendering.CoreUtils.SetKeyword(
