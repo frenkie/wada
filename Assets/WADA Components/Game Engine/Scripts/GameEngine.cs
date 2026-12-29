@@ -603,9 +603,15 @@ namespace Wada
             OnLanguageSwitch?.Invoke( newLanguage );
         }
 
+        [Tooltip( "Draws at half the frame rate and lets the headset fill in the rest. The game holds 72 fps on Quest 3 without it." )]
+        public bool UseSpaceWarp = false;
+
         private void Start()
         {
-            OVRManager.SetSpaceWarp(true);
+            if ( UseSpaceWarp )
+            {
+                OVRManager.SetSpaceWarp( true );
+            }
         }
 
         public void StartGuidedJourney()
