@@ -95,7 +95,7 @@ namespace Wada
             joint.connectedAnchor = preferredConnectedAnchor;
             joint.connectedBody = Socket.JointRigidbody;
 
-            GetRigidbody().velocity = Vector3.zero;
+            GetRigidbody().linearVelocity = Vector3.zero;
             GetRigidbody().angularVelocity = Vector3.zero;
 
             grabber.enabled = true;
@@ -226,7 +226,7 @@ namespace Wada
         void DisableFreeMovement()
         {
             GetRigidbody().isKinematic = true;
-            GetRigidbody().velocity = Vector3.zero;
+            GetRigidbody().linearVelocity = Vector3.zero;
         }
 
         void DisableRagDoll()
@@ -254,7 +254,7 @@ namespace Wada
         {
             //GetRigidbody().constraints = RigidbodyConstraints.FreezePosition;
 
-            GetRigidbody().velocity = Vector3.zero;
+            GetRigidbody().linearVelocity = Vector3.zero;
             GetRigidbody().angularVelocity = Vector3.zero;
             GetRigidbody().isKinematic = false;
         }
@@ -709,7 +709,7 @@ namespace Wada
                     if ( Vector3.Distance( transform.position, Workshop.GetInstance().transform.position ) > 25 )
                     {
                         Debug.Log( "Whooops, dropping limb back in the workshop " + gameObject.name );
-                        GetRigidbody().velocity = Vector3.zero;
+                        GetRigidbody().linearVelocity = Vector3.zero;
                         GetRigidbody().angularVelocity = Vector3.zero;
                         Workshop.GetInstance().DropInBounds( gameObject );
                     }

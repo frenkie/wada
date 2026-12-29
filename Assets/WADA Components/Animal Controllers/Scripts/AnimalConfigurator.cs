@@ -49,7 +49,7 @@ namespace Wada
             return bounds;
         }
 
-        BoxCollider AddCollider(GameObject to, PhysicMaterial physicMaterial)
+        BoxCollider AddCollider(GameObject to, PhysicsMaterial physicMaterial)
         {
             GameObject sup = GameObject.CreatePrimitive( PrimitiveType.Cube );
 
@@ -112,7 +112,7 @@ namespace Wada
             return limbSocket;
         }
 
-        GameObject AddSupport(GameObject to, PhysicMaterial physicMaterial)
+        GameObject AddSupport(GameObject to, PhysicsMaterial physicMaterial)
         {
             GameObject sup = new( "Support" );
             sup.transform.parent = to.transform;
@@ -133,9 +133,9 @@ namespace Wada
             return AssetDatabase.GetAssetPath( script ).Replace( "/" + script.name + ".cs", "" );
         }
 
-        public PhysicMaterial GetRoughMaterial()
+        public PhysicsMaterial GetRoughMaterial()
         {
-            return AssetDatabase.LoadAssetAtPath<PhysicMaterial>(
+            return AssetDatabase.LoadAssetAtPath<PhysicsMaterial>(
                 "Assets/WADA Components/Animal Controllers/Materials/Rough.physicMaterial" );
         }
 
@@ -188,7 +188,7 @@ namespace Wada
 
         public void ConfigureAnimalController()
         {
-            PhysicMaterial rough = GetRoughMaterial();
+            PhysicsMaterial rough = GetRoughMaterial();
 
             bool first = true;
             List<Collider> colliders = new();
@@ -322,7 +322,7 @@ namespace Wada
 
         public void ConfigureLimbs()
         {
-            PhysicMaterial rough = GetRoughMaterial();
+            PhysicsMaterial rough = GetRoughMaterial();
             Rigidbody animalRigidbody = gameObject.GetComponent<Rigidbody>();
 
             foreach ( AnimalLimbConfiguration limb in Limbs )

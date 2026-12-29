@@ -73,7 +73,7 @@ namespace Wada
             animator.enabled = false;
 
             GetRigidbody().isKinematic = false;
-            GetRigidbody().velocity = Vector3.zero;
+            GetRigidbody().linearVelocity = Vector3.zero;
             GetRigidbody().angularVelocity = Vector3.zero;
             grabber.enabled = true;
             grabbable.enabled = true;
@@ -176,7 +176,7 @@ namespace Wada
 #if UNITY_EDITOR
         public void ConfigureSimpleTestColliders()
         {
-            PhysicMaterial rough = AssetDatabase.LoadAssetAtPath<PhysicMaterial>(
+            PhysicsMaterial rough = AssetDatabase.LoadAssetAtPath<PhysicsMaterial>(
                 "Assets/WADA Components/Animal Controllers/Materials/Rough.physicMaterial" );
 
             WadaTouchHandGrabInteractable grabInteractable = GetComponent<WadaTouchHandGrabInteractable>();
@@ -229,7 +229,7 @@ namespace Wada
             }
         }
 
-        BoxCollider AddCollider(GameObject to, PhysicMaterial physicMaterial)
+        BoxCollider AddCollider(GameObject to, PhysicsMaterial physicMaterial)
         {
             GameObject sup = GameObject.CreatePrimitive( PrimitiveType.Cube );
 
@@ -279,7 +279,7 @@ namespace Wada
         public void DisableFreeMovement()
         {
             GetRigidbody().isKinematic = true;
-            GetRigidbody().velocity = Vector3.zero;
+            GetRigidbody().linearVelocity = Vector3.zero;
         }
 
         void EnableColliders()
@@ -293,7 +293,7 @@ namespace Wada
         public void EnableFreeMovement()
         {
             GetRigidbody().isKinematic = false;
-            GetRigidbody().velocity = Vector3.zero;
+            GetRigidbody().linearVelocity = Vector3.zero;
         }
 
         public void EnableGodMode()
@@ -360,14 +360,14 @@ namespace Wada
             mass = GetTotalMass();
             EnableColliders();
             GetRigidbody().useGravity = true;
-            GetRigidbody().velocity = Vector3.zero;
+            GetRigidbody().linearVelocity = Vector3.zero;
             GetRigidbody().angularVelocity = Vector3.zero;
             Invoke( "KillForces", .2f );
         }
 
         void KillForces()
         {
-            GetRigidbody().velocity = Vector3.zero;
+            GetRigidbody().linearVelocity = Vector3.zero;
             GetRigidbody().angularVelocity = Vector3.zero;
         }
 
@@ -475,7 +475,7 @@ namespace Wada
                     ) );
 
                     // TODO test of only rotating while we're moving
-                    if ( GetRigidbody().velocity.magnitude > .1f )
+                    if ( GetRigidbody().linearVelocity.magnitude > .1f )
                     {
                         Vector3 lookAtT = godMode.transform.position -
                                           transform.position;
@@ -553,7 +553,7 @@ namespace Wada
 
                 Debug.DrawLine( transform.position,
                     transform.position + new Vector3( 0, .2f, 0 ) +
-                    GetRigidbody().velocity.normalized * 2,
+                    GetRigidbody().linearVelocity.normalized * 2,
                     Color.green );
             }
         }

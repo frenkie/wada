@@ -130,7 +130,7 @@ namespace Wada
             canFall = false;
             canMove = false;
             rigidbody.isKinematic = true;
-            rigidbody.velocity = Vector3.zero;
+            rigidbody.linearVelocity = Vector3.zero;
             UpdateInterpolation();
         }
 
@@ -139,10 +139,10 @@ namespace Wada
             canFall = true;
             canMove = false;
             rigidbody.isKinematic = true;
-            rigidbody.velocity = Vector3.zero;
+            rigidbody.linearVelocity = Vector3.zero;
             rigidbody.angularVelocity = Vector3.zero;
             rigidbody.isKinematic = false;
-            rigidbody.velocity = Vector3.zero;
+            rigidbody.linearVelocity = Vector3.zero;
         }
 
         public void ExitFocusMode()
@@ -157,7 +157,7 @@ namespace Wada
             canFall = false;
             canMove = false;
             rigidbody.isKinematic = true;
-            rigidbody.velocity = Vector3.zero;
+            rigidbody.linearVelocity = Vector3.zero;
             UpdateInterpolation();
         }
 
@@ -270,11 +270,11 @@ namespace Wada
 
                 if ( hookPath == null )
                 {
-                    if ( rigidbody.velocity.sqrMagnitude > 0.001f &&
+                    if ( rigidbody.linearVelocity.sqrMagnitude > 0.001f &&
                          !currentDirection.Equals( Vector3.zero ) )
                     {
                         CancelInvoke( "ClearCurrentDirection" );
-                        rigidbody.AddForce( -rigidbody.velocity * Resistance, ForceMode.Acceleration );
+                        rigidbody.AddForce( -rigidbody.linearVelocity * Resistance, ForceMode.Acceleration );
                     }
                     else
                     {
@@ -285,7 +285,7 @@ namespace Wada
                 if ( DebugValues )
                 {
                     DebugCurrDirection.text = "" + currentDirection;
-                    DebugRbVelocity.text = "" + rigidbody.velocity.sqrMagnitude;
+                    DebugRbVelocity.text = "" + rigidbody.linearVelocity.sqrMagnitude;
                 }
             }
 
@@ -345,7 +345,7 @@ namespace Wada
 
         public void HookOnTo(PathTraveller target)
         {
-            rigidbody.velocity = Vector3.zero;
+            rigidbody.linearVelocity = Vector3.zero;
             hookPathOffset = transform.position - target.GetPositionAtCurrentDistanceTravelled();
             hookPath = target;
             UpdateInterpolation();

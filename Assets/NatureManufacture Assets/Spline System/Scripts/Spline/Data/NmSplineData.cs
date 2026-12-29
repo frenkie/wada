@@ -15,7 +15,7 @@ namespace NatureManufacture.RAM
     {
         [SerializeField, HideInInspector] private List<T> mainControlPointsData;
         [SerializeField, HideInInspector] private List<T> pointsData;
-        [SerializeField, HideInInspector] private Dictionary<float, T> SearchData { get; } = new();
+        private Dictionary<float, T> SearchData { get; } = new();
 
         public List<T> MainControlPointsData
         {

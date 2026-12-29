@@ -20,10 +20,10 @@ namespace Wada
         {
             if ( windArea != null )
             {
-                if ( rigidBody.velocity.magnitude > 5 )
+                if ( rigidBody.linearVelocity.magnitude > 5 )
                 {
                     Debug.Log( "Leaf is going crazy! Silencing :)" );
-                    rigidBody.velocity = Vector3.zero;
+                    rigidBody.linearVelocity = Vector3.zero;
                     rigidBody.angularVelocity = Vector3.zero;
                 }
 
